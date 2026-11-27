@@ -65,6 +65,12 @@ input:focus,textarea:focus,select:focus{border-color:var(--p1);box-shadow:0 0 0 
 .row .grow{flex:1;min-width:160px;overflow-wrap:anywhere}                   /* النص يأخذ المساحة */
 .chip{padding:4px 12px;border-radius:20px;background:var(--soft);font-size:.82rem;font-weight:600} /* وسم صغير */
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}                  /* وسوم التاريخ والوقت والمكان */
+.files{flex-basis:100%;display:grid;gap:8px;border-top:1px dashed var(--line);padding-top:12px} /* منطقة ملفات المادة تحت بطاقتها */
+.files>.btn{justify-self:start}                                             /* زر Add files على اليسار */
+.file{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg);border-radius:12px;padding:8px 12px} /* سطر ملف */
+.file .grow{flex:1;min-width:140px;overflow-wrap:anywhere;font-size:.92rem}  /* اسم الملف */
+.file a.btn{display:inline-block}                                           /* روابط Open و Download كأزرار */
+.none{color:var(--muted);font-size:.85rem}                                  /* لا توجد ملفات */
 .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px} /* عمودا الملاحظات */
 .item{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--p1);border-radius:16px;padding:14px 16px;margin-bottom:12px} /* ملاحظة */
 .item p{color:var(--muted);font-size:.92rem;margin-top:3px}                 /* نص الملاحظة */

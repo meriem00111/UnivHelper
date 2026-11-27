@@ -56,15 +56,49 @@ if (page === "home") {
 
 /* ===================== Courses ===================== */
 if (page === "courses") {
-  const draw = () => {                                                   // رسم المواد
+  /* --- تخزين الملفات في IndexedDB لأن localStorage صغير ولا يتسع للملفات --- */
+  const db = new Promise((ok, no) => {                                   // فتح قاعدة بيانات الملفات
+    const r = indexedDB.open("univhelper", 1);                           // اسم القاعدة ونسختها
+    r.onupgradeneeded = () => r.result.createObjectStore("files", { keyPath: "id" }); // جدول الملفات
+    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);     // نجاح أو فشل الفتح
+  });
+  const tx = (mode, fn) => db.then(d => new Promise((ok, no) => {        // تنفيذ عملية على جدول الملفات
+    const t = d.transaction("files", mode), out = fn(t.objectStore("files")); // بدء العملية
+    t.oncomplete = () => ok(out && out.result); t.onerror = () => no(t.error); // انتهاء العملية
+  }));
+  const size = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + " KB" : (n / 1048576).toFixed(1) + " MB"; // حجم مقروء
+  let urls = [];                                                         // روابط الفتح المؤقتة لتحريرها عند إعادة الرسم
+  const draw = async () => {                                             // رسم المواد مع ملفات كل مادة
     const cs = load("courses", []);                                      // قراءة المواد
+    const fs = await tx("readonly", s => s.getAll()).catch(() => []);    // قراءة كل الملفات المحفوظة
+    urls.forEach(u => URL.revokeObjectURL(u)); urls = [];                // تحرير الروابط القديمة
+    const files = c => (fs || []).filter(f => f.course === c.id).map(f => { // ملفات مادة واحدة
+      const u = URL.createObjectURL(f.blob); urls.push(u);               // رابط لفتح الملف
+      return `<div class="file"><span class="grow">📄 ${esc(f.name)}</span><span class="chip">${size(f.size)}</span>
+        <a class="btn sm ghost" href="${u}" target="_blank" rel="noopener">Open</a>
+        <a class="btn sm ghost" href="${u}" download="${esc(f.name)}">Download</a>
+        <button class="btn sm danger" data-act="delFile" data-id="${f.id}">Delete</button></div>`;
+    }).join("") || `<p class="none">No files yet.</p>`;                  // سطر لكل ملف أو رسالة فارغة
     $("#list").innerHTML = cs.length ? cs.map(c => `
       <div class="card row"><div class="grow"><b>${esc(c.name)}</b></div><span class="chip">Coef ${c.coef}</span>
       <button class="btn sm ghost" data-act="edit" data-id="${c.id}">Edit</button>
-      <button class="btn sm danger" data-act="del" data-id="${c.id}">Delete</button></div>`).join("") : `<p class="empty">No courses yet. Add your first course above.</p>`; // بطاقة لكل مادة
+      <button class="btn sm danger" data-act="del" data-id="${c.id}">Delete</button>
+      <div class="files"><button class="btn sm" data-act="pick" data-id="${c.id}">📎 Add files</button><input type="file" multiple hidden data-course="${c.id}">${files(c)}</div></div>`).join("") : `<p class="empty">No courses yet. Add your first course above.</p>`; // بطاقة لكل مادة وتحتها زر الملفات
   };
+  actions.pick = id => $(`input[data-course="${id}"]`).click();           // زر Add files يفتح اختيار الملفات
+  document.addEventListener("change", async e => {                       // عند اختيار ملفات
+    const i = e.target.closest("input[data-course]"); if (!i || !i.files.length) return; // التأكد من الحقل
+    const list = [...i.files];                                           // الملفات المختارة
+    try { await tx("readwrite", s => { list.forEach(f => s.put({ id: uid(), course: i.dataset.course, name: f.name, size: f.size, blob: f })); }); } // حفظها مع معرّف المادة
+    catch { alert("The files could not be saved in this browser."); }    // رسالة عند الفشل
+    draw();                                                              // تحديث القائمة
+  });
+  actions.delFile = async id => { await tx("readwrite", s => { s.delete(id); }).catch(() => {}); draw(); }; // حذف ملف واحد
   actions.edit = id => { const c = load("courses", []).find(x => x.id === id); startEdit(id, () => { $("#form").name.value = c.name; $("#form").coef.value = c.coef; }); }; // تعديل مادة
-  actions.del = id => { remove("courses", id); draw(); };                // حذف مادة
+  actions.del = id => {                                                  // حذف مادة مع كل ملفاتها
+    remove("courses", id); draw();                                       // حذف المادة
+    tx("readwrite", s => { const r = s.getAll(); r.onsuccess = () => r.result.filter(f => f.course === id).forEach(f => s.delete(f.id)); return r; }).catch(() => {}); // حذف ملفاتها
+  };
   onSubmit("form", f => { saveItem("courses", { name: f.name.value.trim(), coef: +f.coef.value }); endEdit(); draw(); }); // حفظ مادة
   draw();                                                                // أول رسم
 }
