@@ -1,32 +1,43 @@
-<!DOCTYPE html> <!-- نوع المستند: HTML5 -->
-<html lang="en"> <!-- لغة الصفحة -->
-<head> <!-- معلومات الصفحة غير المرئية -->
-  <meta charset="UTF-8"> <!-- ترميز الحروف -->
-  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- تجاوب مع الهاتف -->
-  <title>Help · UnivHelper</title> <!-- عنوان التبويب -->
-  <link rel="icon" href="logo.svg"> <!-- أيقونة الموقع -->
-  <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- تسريع تحميل الخط -->
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"> <!-- خط Outfit -->
-  <script>try{var m=JSON.parse(localStorage.getItem("mode"))||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.mode=m}catch(e){}</script> <!-- تطبيق الوضع المحفوظ فوراً لتجنب الوميض -->
-  <link rel="stylesheet" href="style.css"> <!-- ملف التنسيق -->
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1"> 
+  <title>Help · UnivHelper</title> 
+  <link rel="icon" href="logo.svg"> 
+  <link rel="preconnect" href="https://fonts.googleapis.com"> 
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"> 
+  <script>
+    var mode = "light";
+    try {
+      var saved = JSON.parse(localStorage.getItem("mode"));
+      if (saved) {
+        mode = saved;                                                 
+      } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        mode = "dark";                                                 
+      }
+    } catch (error) {}
+    document.documentElement.dataset.mode = mode;
+  </script>
+  <link rel="stylesheet" href="style.css"> 
 </head>
-<body data-page="help"> <!-- معرّف الصفحة يستعمله ملف JS -->
-  <aside class="side" id="side"></aside> <!-- الشريط الجانبي يملؤه JS -->
-  <main> <!-- المحتوى الرئيسي -->
-    <h1>Help</h1> <!-- عنوان الصفحة -->
-    <p class="sub">How to use UnivHelper in 4 easy steps.</p> <!-- وصف الصفحة -->
-    <div class="list"> <!-- الخطوات -->
-      <div class="card"><b>1. Enter your name</b><p class="sub" style="margin:4px 0 0">On the Home page, type your name. You will see a welcome message.</p></div> <!-- الخطوة 1 -->
-      <div class="card"><b>2. Add your courses</b><p class="sub" style="margin:4px 0 0">Open Courses, type the course name and its coefficient, then press Add course. Use the Add files button under a course to keep its files together.</p></div> <!-- الخطوة 2 -->
-      <div class="card"><b>3. Write notes</b><p class="sub" style="margin:4px 0 0">Open Notes and add a note. Press Mark done when you finish it. You can edit or delete it any time.</p></div> <!-- الخطوة 3 -->
-      <div class="card"><b>4. Add your exams</b><p class="sub" style="margin:4px 0 0">Open Exams, choose the date and the time, write the place, and press Done. The exam is saved in your list.</p></div> <!-- الخطوة 4 -->
-      <div class="card"><b>Good to know</b><p class="sub" style="margin:4px 0 0">Your data stays on this device and browser. Use the Night mode button for a dark look.</p></div> <!-- ملاحظة -->
+<body data-page="help"> 
+  <aside class="side" id="side"></aside> 
+  <main> 
+    <h1>Help</h1>
+    <p class="sub">How to use UnivHelper in 4 easy steps.</p> 
+    <div class="list"> 
+      <div class="card"><b>1. Enter your name</b><p class="sub" style="margin:4px 0 0">On the Home page, type your name. You will see a welcome message.</p></div> 
+      <div class="card"><b>2. Add your courses</b><p class="sub" style="margin:4px 0 0">Open Courses, type the course name and its coefficient, then press Add course. Use the Add files button under a course to keep its files together.</p></div>
+      <div class="card"><b>3. Write notes</b><p class="sub" style="margin:4px 0 0">Open Notes and add a note. Press Mark done when you finish it. You can edit or delete it any time.</p></div> 
+      <div class="card"><b>4. Add your exams</b><p class="sub" style="margin:4px 0 0">Open Exams, choose the date and the time, write the place, and press Done. The exam is saved in your list.</p></div> 
+      <div class="card"><b>Good to know</b><p class="sub" style="margin:4px 0 0">Your data stays on this device and browser. Use the Night mode button for a dark look.</p></div> 
     </div>
-    <footer class="credit"> <!-- حقوق الحفظ -->
-      <p>© 2026 <b>UnivHelper</b>. All rights reserved.</p> <!-- حقوق الموقع -->
-      <p>Designed and developed by <b>BOUDISSA Meriem Isra</b><br>Third-year Computer Science student in Cybersecurity</p> <!-- اسم الطالبة وتخصصها -->
+    <footer class="credit"> 
+      <p>© 2026 <b>UnivHelper</b>. All rights reserved.</p>
+      <p>Designed and developed by <b>BOUDISSA Meriem Isra</b><br>Third-year Computer Science student in Cybersecurity</p> 
     </footer>
   </main>
-  <script src="script.js"></script> <!-- ملف الجافاسكريبت -->
+  <script src="script.js"></script> 
 </body>
 </html>

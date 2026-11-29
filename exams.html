@@ -1,44 +1,63 @@
-<!DOCTYPE html> <!-- نوع المستند: HTML5 -->
-<html lang="en"> <!-- لغة الصفحة -->
-<head> <!-- معلومات الصفحة غير المرئية -->
-  <meta charset="UTF-8"> <!-- ترميز الحروف -->
-  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- تجاوب مع الهاتف -->
-  <title>Exams · UnivHelper</title> <!-- عنوان التبويب -->
-  <link rel="icon" href="logo.svg"> <!-- أيقونة الموقع -->
-  <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- تسريع تحميل الخط -->
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"> <!-- خط Outfit -->
-  <script>try{var m=JSON.parse(localStorage.getItem("mode"))||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.mode=m}catch(e){}</script> <!-- تطبيق الوضع المحفوظ فوراً لتجنب الوميض -->
-  <link rel="stylesheet" href="style.css"> <!-- ملف التنسيق -->
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1"> 
+  <title>Exams · UnivHelper</title> 
+  <link rel="icon" href="logo.svg"> 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"> 
+  <script>
+    var mode = "light";
+    try {
+      var saved = JSON.parse(localStorage.getItem("mode"));
+      if (saved) {
+        mode = saved;                                                
+      } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        mode = "dark";                                                
+      }
+    } catch (error) {}
+    document.documentElement.dataset.mode = mode;
+  </script>
+  <link rel="stylesheet" href="style.css"> 
 </head>
-<body data-page="exams"> <!-- معرّف الصفحة يستعمله ملف JS -->
-  <aside class="side" id="side"></aside> <!-- الشريط الجانبي يملؤه JS -->
-  <main> <!-- المحتوى الرئيسي -->
-    <h1>Exams</h1> <!-- عنوان الصفحة -->
-    <p class="sub">Choose the date, the time and the place of the exam, then press Done.</p> <!-- وصف الصفحة -->
-    <div class="card formcard"> <!-- بطاقة النموذج -->
-      <form id="form"> <!-- نموذج الامتحان -->
-        <label>Course<input name="course" placeholder="Course name" required></label> <!-- المادة -->
-        <label class="pick">📅 Date<small>Tap to choose day / month / year</small><input type="date" name="date" required></label> <!-- التاريخ (يبدو كزر) -->
-        <div class="pick"> <!-- الوقت: ساعة ودقائق من قائمتين سهلتين -->
-          <span>🕒 Time</span> <!-- عنوان -->
-          <small>Choose the hour and the minutes</small> <!-- تلميح -->
-          <div class="two"> <!-- القائمتان -->
-            <select name="hour" aria-label="Hour"><option>00</option><option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option>06</option><option>07</option><option>08</option><option selected>09</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option></select> <!-- الساعة 00-23 -->
-            <span>:</span> <!-- فاصل -->
-            <select name="min" aria-label="Minutes"><option>00</option><option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option>06</option><option>07</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option><option>32</option><option>33</option><option>34</option><option>35</option><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option><option>45</option><option>46</option><option>47</option><option>48</option><option>49</option><option>50</option><option>51</option><option>52</option><option>53</option><option>54</option><option>55</option><option>56</option><option>57</option><option>58</option><option>59</option></select> <!-- الدقائق 00-59 -->
+<body data-page="exams"> 
+  <aside class="side" id="side"></aside> 
+  <main>
+    <h1>Exams</h1> 
+    <p class="sub">Choose the date, the time and the place of the exam, then press Done.</p>
+    <div class="card formcard"> 
+      <form id="form">
+        <label>Course<input name="course" placeholder="Course name" required></label>
+        <label class="pick">📅 Date<small>Tap to choose day / month / year</small><input type="date" name="date" required></label> 
+        <div class="pick"> 
+          <span>🕒 Time</span>
+          <small>Choose the hour and the minutes</small> 
+          <div class="two"> 
+            <select name="hour" aria-label="Hour"><option>00</option><option>01</option><option>02</option><option>03</option><option>04</option><option>05</option>
+              <option>06</option><option>07</option><option>08</option><option selected>09</option><option>10</option>
+              <option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option>
+              <option>21</option><option>22</option><option>23</option></select>
+            <span>:</span> 
+            <select name="min" aria-label="Minutes"><option>00</option><option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option>06</option><option>07</option><option>08</option><option>09</option><option>10</option>
+              <option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option>
+              <option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option>
+              <option>31</option><option>32</option><option>33</option><option>34</option><option>35</option><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option>
+              <option>41</option><option>42</option><option>43</option><option>44</option><option>45</option><option>46</option><option>47</option><option>48</option><option>49</option><option>50</option>
+              <option>51</option><option>52</option><option>53</option><option>54</option><option>55</option><option>56</option><option>57</option><option>58</option><option>59</option></select> 
           </div>
         </div>
-        <label>Place<input name="place" placeholder="Room / Hall"></label> <!-- المكان -->
-        <button class="btn" id="submitBtn" data-label="Done">Done</button> <!-- زر الحفظ -->
-        <button type="button" class="btn ghost" id="cancel" data-act="cancelEdit" hidden>Cancel</button> <!-- إلغاء التعديل -->
+        <label>Place<input name="place" placeholder="Room / Hall"></label> 
+        <button class="btn" id="submitBtn" data-label="Done">Done</button> 
+        <button type="button" class="btn ghost" id="cancel" data-act="cancelEdit" hidden>Cancel</button> 
       </form>
     </div>
-    <div class="list" id="list"></div> <!-- الامتحانات وساعاتها -->
-    <footer class="credit"> <!-- حقوق الحفظ -->
-      <p>© 2026 <b>UnivHelper</b>. All rights reserved.</p> <!-- حقوق الموقع -->
-      <p>Designed and developed by <b>BOUDISSA Meriem Isra</b><br>Third-year Computer Science student in Cybersecurity</p> <!-- اسم الطالبة وتخصصها -->
+    <div class="list" id="list"></div> 
+    <footer class="credit"> 
+      <p>© 2026 <b>UnivHelper</b>. All rights reserved.</p> 
+      <p>Designed and developed by <b>BOUDISSA Meriem Isra</b><br>Third-year Computer Science student in Cybersecurity</p> 
     </footer>
   </main>
-  <script src="script.js"></script> <!-- ملف الجافاسكريبت -->
+  <script src="script.js"></script>
 </body>
 </html>

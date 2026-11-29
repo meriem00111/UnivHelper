@@ -1,48 +1,60 @@
-<!DOCTYPE html> <!-- نوع المستند: HTML5 -->
-<html lang="en"> <!-- لغة الصفحة -->
-<head> <!-- معلومات الصفحة غير المرئية -->
-  <meta charset="UTF-8"> <!-- ترميز الحروف -->
-  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- تجاوب مع الهاتف -->
-  <title>Home · UnivHelper</title> <!-- عنوان التبويب -->
-  <link rel="icon" href="logo.svg"> <!-- أيقونة الموقع -->
-  <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- تسريع تحميل الخط -->
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"> <!-- خط Outfit -->
-  <script>try{var m=JSON.parse(localStorage.getItem("mode"))||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.mode=m}catch(e){}</script> <!-- تطبيق الوضع المحفوظ فوراً لتجنب الوميض -->
-  <link rel="stylesheet" href="style.css"> <!-- ملف التنسيق -->
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1"> 
+  <title>Home · UnivHelper</title> 
+  <link rel="icon" href="logo.svg"> 
+  <link rel="preconnect" href="https://fonts.googleapis.com"> 
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"> 
+  <script>
+    
+    var mode = "light";
+    try {
+      var saved = JSON.parse(localStorage.getItem("mode"));
+      if (saved) {
+        mode = saved;                                                  
+      } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        mode = "dark";                                                
+      }
+    } catch (error) {}
+    document.documentElement.dataset.mode = mode;
+  </script>
+  <link rel="stylesheet" href="style.css"> 
 </head>
-<body data-page="home"> <!-- معرّف الصفحة يستعمله ملف JS -->
-  <aside class="side" id="side"></aside> <!-- الشريط الجانبي يملؤه JS -->
-  <main> <!-- المحتوى الرئيسي -->
-    <div class="card formcard" id="ask" hidden> <!-- سؤال الاسم (يظهر في أول زيارة) -->
-      <h1 style="font-size:1.7rem">Welcome to UnivHelper 👋</h1> <!-- عنوان -->
-      <p class="sub">Tell us your name to get started.</p> <!-- وصف -->
-      <form id="nameForm"> <!-- نموذج الاسم -->
-        <label>Your name<input id="nameInput" name="name" placeholder="e.g. Lina" required></label> <!-- حقل الاسم -->
-        <button class="btn">Continue</button> <!-- زر المتابعة -->
+<body data-page="home"> 
+  <aside class="side" id="side"></aside> 
+  <main> 
+    <div class="card formcard" id="ask" hidden> 
+      <h1 style="font-size:1.7rem">Welcome to UnivHelper 👋</h1> 
+      <p class="sub">Tell us your name to get started.</p> 
+      <form id="nameForm"> 
+        <label>Your name<input id="nameInput" name="name" placeholder="e.g. Lina" required></label> 
+        <button class="btn">Continue</button> 
       </form>
     </div>
-    <section class="hero" id="hero" hidden> <!-- بطاقة الترحيب -->
-      <h1 id="hello"></h1> <!-- التحية باسم الطالبة -->
-      <p id="date"></p> <!-- تاريخ اليوم -->
-      <button class="btn sm ghost" style="margin-top:14px" data-act="changeName">Change name</button> <!-- تغيير الاسم -->
+    <section class="hero" id="hero" hidden>
+      <h1 id="hello"></h1> 
+      <p id="date"></p> 
+      <button class="btn sm ghost" style="margin-top:14px" data-act="changeName">Change name</button> 
     </section>
-    <div id="home" hidden> <!-- باقي الصفحة بعد إدخال الاسم -->
-      <div class="grid"> <!-- إحصائيات -->
-        <div class="card stat"><b id="nCourses">0</b><span>Courses</span></div> <!-- عدد المواد -->
-        <div class="card stat"><b id="nNotes">0</b><span>Open notes</span></div> <!-- عدد الملاحظات -->
+    <div id="home" hidden> 
+      <div class="grid">
+        <div class="card stat"><b id="nCourses">0</b><span>Courses</span></div> 
+        <div class="card stat"><b id="nNotes">0</b><span>Open notes</span></div>
       </div>
-      <h2>Quick links</h2> <!-- روابط سريعة -->
-      <div class="grid"> <!-- بطاقات الروابط -->
-        <a class="card" href="courses.html"><b>📚 Add a course</b><p class="sub" style="margin:4px 0 0">Your subjects and coefficients.</p></a> <!-- المواد -->
-        <a class="card" href="notes.html"><b>📝 Write a note</b><p class="sub" style="margin:4px 0 0">Save ideas and mark them done.</p></a> <!-- الملاحظات -->
-        <a class="card" href="exams.html"><b>⏳ Add an exam</b><p class="sub" style="margin:4px 0 0">Save the date, time and place.</p></a> <!-- الامتحانات -->
+      <h2>Quick links</h2> 
+      <div class="grid"> 
+        <a class="card" href="courses.html"><b>📚 Add a course</b><p class="sub" style="margin:4px 0 0">Your subjects and coefficients.</p></a> 
+        <a class="card" href="notes.html"><b>📝 Write a note</b><p class="sub" style="margin:4px 0 0">Save ideas and mark them done.</p></a> 
+        <a class="card" href="exams.html"><b>⏳ Add an exam</b><p class="sub" style="margin:4px 0 0">Save the date, time and place.</p></a> 
       </div>
     </div>
-    <footer class="credit"> <!-- حقوق الحفظ -->
-      <p>© 2026 <b>UnivHelper</b>. All rights reserved.</p> <!-- حقوق الموقع -->
-      <p>Designed and developed by <b>BOUDISSA Meriem Isra</b><br>Third-year Computer Science student in Cybersecurity</p> <!-- اسم الطالبة وتخصصها -->
+    <footer class="credit"> 
+      <p>© 2026 <b>UnivHelper</b>. All rights reserved.</p> 
+      <p>Designed and developed by <b>BOUDISSA Meriem Isra</b><br>Third-year Computer Science student in Cybersecurity</p>
     </footer>
   </main>
-  <script src="script.js"></script> <!-- ملف الجافاسكريبت -->
+  <script src="script.js"></script>
 </body>
 </html>

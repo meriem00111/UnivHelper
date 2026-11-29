@@ -1,37 +1,48 @@
-<!DOCTYPE html> <!-- نوع المستند: HTML5 -->
-<html lang="en"> <!-- لغة الصفحة -->
-<head> <!-- معلومات الصفحة غير المرئية -->
-  <meta charset="UTF-8"> <!-- ترميز الحروف -->
-  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- تجاوب مع الهاتف -->
-  <title>Notes · UnivHelper</title> <!-- عنوان التبويب -->
-  <link rel="icon" href="logo.svg"> <!-- أيقونة الموقع -->
-  <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- تسريع تحميل الخط -->
+<!DOCTYPE html> 
+<html lang="en"> 
+<head>
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1"> 
+  <title>Notes · UnivHelper</title> 
+  <link rel="icon" href="logo.svg"> 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"> <!-- خط Outfit -->
-  <script>try{var m=JSON.parse(localStorage.getItem("mode"))||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.mode=m}catch(e){}</script> <!-- تطبيق الوضع المحفوظ فوراً لتجنب الوميض -->
-  <link rel="stylesheet" href="style.css"> <!-- ملف التنسيق -->
+  <script>
+    var mode = "light";
+    try {
+      var saved = JSON.parse(localStorage.getItem("mode"));
+      if (saved) {
+        mode = saved;                                                  
+      } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        mode = "dark";                                                
+      }
+    } catch (error) {}
+    document.documentElement.dataset.mode = mode;
+  </script>
+  <link rel="stylesheet" href="style.css"> 
 </head>
-<body data-page="notes"> <!-- معرّف الصفحة يستعمله ملف JS -->
-  <aside class="side" id="side"></aside> <!-- الشريط الجانبي يملؤه JS -->
-  <main> <!-- المحتوى الرئيسي -->
-    <h1>Notes</h1> <!-- عنوان الصفحة -->
-    <p class="sub">Write a note, mark it done when you finish, edit it or delete it any time.</p> <!-- وصف الصفحة -->
-    <div class="card formcard"> <!-- بطاقة النموذج -->
-      <form id="form"> <!-- نموذج الملاحظة -->
-        <label>Title<input name="title" placeholder="Note title" required></label> <!-- العنوان -->
-        <label>Details (optional)<textarea name="text" rows="1" placeholder="Write more details"></textarea></label> <!-- التفاصيل -->
-        <button class="btn" id="submitBtn" data-label="Add note">Add note</button> <!-- زر الحفظ -->
-        <button type="button" class="btn ghost" id="cancel" data-act="cancelEdit" hidden>Cancel</button> <!-- إلغاء التعديل -->
+<body data-page="notes"> 
+  <aside class="side" id="side"></aside> 
+  <main>
+    <h1>Notes</h1> 
+    <p class="sub">Write a note, mark it done when you finish, edit it or delete it any time.</p> 
+    <div class="card formcard">
+      <form id="form"> 
+        <label>Title<input name="title" placeholder="Note title" required></label> 
+        <label>Details (optional)<textarea name="text" rows="1" placeholder="Write more details"></textarea></label> 
+        <button class="btn" id="submitBtn" data-label="Add note">Add note</button> 
+        <button type="button" class="btn ghost" id="cancel" data-act="cancelEdit" hidden>Cancel</button> 
       </form>
     </div>
-    <div class="board"> <!-- عمودا القائمتين -->
-      <section><h2>To do (<span id="nTodo">0</span>)</h2><div id="todo"></div></section> <!-- قيد الإنجاز -->
-      <section><h2>Completed (<span id="nDone">0</span>)</h2><div id="done"></div></section> <!-- المنجز -->
+    <div class="board"> 
+      <section><h2>To do (<span id="nTodo">0</span>)</h2><div id="todo"></div></section> 
+      <section><h2>Completed (<span id="nDone">0</span>)</h2><div id="done"></div></section> 
     </div>
-    <footer class="credit"> <!-- حقوق الحفظ -->
-      <p>© 2026 <b>UnivHelper</b>. All rights reserved.</p> <!-- حقوق الموقع -->
-      <p>Designed and developed by <b>BOUDISSA Meriem Isra</b><br>Third-year Computer Science student in Cybersecurity</p> <!-- اسم الطالبة وتخصصها -->
+    <footer class="credit"> 
+      <p>© 2026 <b>UnivHelper</b>. All rights reserved.</p> 
+      <p>Designed and developed by <b>BOUDISSA Meriem Isra</b><br>Third-year Computer Science student in Cybersecurity</p> 
     </footer>
   </main>
-  <script src="script.js"></script> <!-- ملف الجافاسكريبت -->
+  <script src="script.js"></script>
 </body>
 </html>
